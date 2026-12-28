@@ -9,8 +9,6 @@ jobs:
   windows:
     runs-on: windows-2025
     timeout-minutes: 25
-    env:
-      ELAN_HOME: ${{ runner.temp }}\thoth-elan
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
@@ -23,6 +21,8 @@ jobs:
         shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
+          $env:ELAN_HOME = Join-Path $env:RUNNER_TEMP 'thoth-elan'
+          "ELAN_HOME=$env:ELAN_HOME" >> $env:GITHUB_ENV
           $archive = Join-Path $env:RUNNER_TEMP 'lean-4.36.0-windows.zip'
           $extract = Join-Path $env:RUNNER_TEMP 'thoth-lean-extract'
           curl.exe -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-windows.zip -o $archive
