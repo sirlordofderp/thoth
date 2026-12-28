@@ -1,0 +1,74 @@
+name: Verify Windows
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    env:
+      ELAN_HOME: ${{ runner.temp }}\thoth-elan
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15'
+          architecture: x64
+      - name: Install pinned Windows Lean distribution
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $archive = Join-Path $env:RUNNER_TEMP 'lean-4.36.0-windows.zip'
+          $extract = Join-Path $env:RUNNER_TEMP 'thoth-lean-extract'
+          curl.exe -fLsS --retry 3 https://github.com/leanprover/lean4/releases/download/v4.36.0/lean-4.36.0-windows.zip -o $archive
+          if ($LASTEXITCODE -ne 0) { throw 'Lean download failed' }
+          $expected = '5af5f955df6cfe37082d71c56c7d47fe620faa9f59e14b917b43976c08dc676b'
+          if ((Get-FileHash $archive -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected) { throw 'Lean archive hash mismatch' }
+          New-Item -ItemType Directory -Force $extract | Out-Null
+          tar.exe -xf $archive -C $extract
+          if ($LASTEXITCODE -ne 0) { throw 'Lean extraction failed' }
+          $roots = @(Get-ChildItem $extract -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'bin\lean.exe') })
+          if ($roots.Count -ne 1) { throw 'Unexpected Lean archive structure' }
+          $toolchains = Join-Path $env:ELAN_HOME 'toolchains'
+          New-Item -ItemType Directory -Force $toolchains | Out-Null
+          $dest = Join-Path $toolchains 'leanprover--lean4---v4.36.0'
+          Move-Item -Path $roots[0].FullName -Destination $dest
+          $lean = Join-Path $dest 'bin\lean.exe'
+          $pin = Get-Content compiler.json -Raw | ConvertFrom-Json
+          if ((Get-FileHash $lean -Algorithm SHA256).Hash.ToLowerInvariant() -ne $pin.compiler_sha256) { throw 'Compiler pin mismatch' }
+          & $lean --version
+          if ($LASTEXITCODE -ne 0) { throw 'Lean startup failed' }
+      - name: Run CLI and regression checks
+        run: python -B -m unittest -v test test_preview
+      - name: Install benchmark-only dependency
+        run: python -m pip install psutil==7.2.2
+      - name: Replay benchmark correctness
+        run: python -B benchmark.py --samples 3
+      - name: Exercise native Windows job and Tk notebook
+        shell: pwsh
+        run: |
+          @'
+          import sys
+          from tempfile import TemporaryDirectory
+          from pathlib import Path
+          import tkinter as tk
+          from desktop import Desk
+          from session import History
+          sys.path.insert(0, "transfer")
+          from run import execute
+          print(execute("transfer.skills"))
+          with TemporaryDirectory() as tmp:
+              history = History(Path(tmp) / "test.sqlite")
+              result = history.ask("Example", "calculate 2+3")["result"]
+              assert result["value"] == "5", result
+              root = tk.Tk()
+              Desk(root, history, "Example")
+              root.update()
+              root.destroy()
+          '@ | python -B -
+          if ($LASTEXITCODE -ne 0) { throw 'Windows smoke failed' }
