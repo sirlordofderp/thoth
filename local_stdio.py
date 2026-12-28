@@ -30,10 +30,12 @@ class Local:
         cpu=time.process_time()
         if len(line)>MAX:
             raise ValueError("Oversize request")
-        req=json.loads(line,object_pairs_hook=unique)
+        req=json.loads(line.decode("utf-8") if isinstance(line,bytes) else line,object_pairs_hook=unique)
         if type(req)!=dict or type(req.get("id"))!=str or not re.fullmatch("[A-Za-z0-9_-]{1,40}",req["id"]):
             raise ValueError("Invalid request id")
         key=req["id"]
+        if type(req.get("revision")) is not int:
+            raise ValueError("Invalid revision")
         if key in self.requests:
             prior,res=self.requests[key]
             if prior!=req:

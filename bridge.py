@@ -19,7 +19,7 @@ def run(argv, cwd, stop, limit=30, env=None):
         raise Cancelled()
     start = time.monotonic()
     with subprocess.Popen(argv, cwd=cwd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                          stderr=subprocess.PIPE, env=env, creationflags=subprocess.CREATE_NO_WINDOW) as p:
+                          stderr=subprocess.PIPE, env=env, creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0) as p:
         try:
             while True:
                 if stop.is_set():
@@ -38,4 +38,5 @@ def run(argv, cwd, stop, limit=30, env=None):
 
 
 
-LEAN = Path.home() / ".elan/toolchains/leanprover--lean4---v4.36.0/bin/lean.exe"
+ELAN = Path(os.environ.get("ELAN_HOME") or Path.home() / ".elan")
+LEAN = ELAN / "toolchains/leanprover--lean4---v4.36.0/bin" / ("lean.exe" if os.name == "nt" else "lean")

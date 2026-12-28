@@ -1,4 +1,4 @@
-"""Windows job controller for the development study."""
+"""Windows and Linux controller for the development study."""
 import ctypes as c
 from ctypes import wintypes as w
 import hashlib
@@ -9,9 +9,35 @@ import sys
 import time
 
 HERE = Path(__file__).resolve().parent
-from job import create_job,accounting,api
+if sys.platform == "win32":
+    from job import create_job,accounting,api
+
+
+def linux_execute(module):
+    import os
+    import resource
+    import signal
+    start = time.monotonic()
+    cpus = sorted(os.sched_getaffinity(0))[:2]
+    bootstrap = ("import os,sys,runpy;os.sched_setaffinity(0,set(map(int,sys.argv[3:])));"
+                 "sys.path.insert(0,sys.argv[1]);runpy.run_module(sys.argv[2],run_name='__main__')")
+    with subprocess.Popen([sys.executable, "-IB", "-c", bootstrap, str(HERE.parent),
+                           module, *map(str,cpus)], stdin=subprocess.PIPE,
+                          start_new_session=True, text=True) as child:
+        try:
+            child.communicate("ready\n",timeout=1200)
+        finally:
+            if child.poll() is None:
+                os.killpg(child.pid, signal.SIGKILL)
+        if child.returncode:
+            raise RuntimeError("Worker failed")
+    usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+    return dict(wall_s=time.monotonic()-start, cpus=cpus, memory_cap=None,
+                child_max_rss_kib=usage.ru_maxrss, cpu_s=usage.ru_utime+usage.ru_stime)
 
 def execute(module):
+    if sys.platform == "linux":
+        return linux_execute(module)
     job = create_job()
     try:
         start = time.monotonic()

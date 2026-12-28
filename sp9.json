@@ -1,0 +1,149 @@
+{
+  "fresh_cli": {
+    "ms": [
+      271.148,
+      252.929,
+      234.541,
+      235.67,
+      267.379,
+      255.026,
+      248.728,
+      245.767,
+      247.013,
+      235.297,
+      243.7,
+      236.419,
+      240.23,
+      234.218,
+      240.866,
+      235.768,
+      235.919,
+      247.558,
+      249.094,
+      247.015
+    ],
+    "p50_ms": 243.7,
+    "p95_ms": 267.379
+  },
+  "open_notebook": {
+    "ms": [
+      5.55,
+      7.636,
+      4.48,
+      10.965,
+      10.468,
+      10.728,
+      5.946,
+      5.73,
+      4.405,
+      10.211,
+      9.46,
+      5.525,
+      13.025,
+      11.598,
+      10.191,
+      5.113,
+      10.696,
+      6.469,
+      7.311,
+      7.295
+    ],
+    "p50_ms": 7.311,
+    "p95_ms": 11.598
+  },
+  "lesson": [
+    {
+      "step": 1,
+      "status": "computed",
+      "ms": 4.362,
+      "lean_checks": 0,
+      "used": []
+    },
+    {
+      "step": 2,
+      "status": "exact",
+      "ms": 14.082,
+      "lean_checks": 0,
+      "used": []
+    },
+    {
+      "step": 3,
+      "status": "checked",
+      "ms": 1070.064,
+      "lean_checks": 2,
+      "used": []
+    },
+    {
+      "step": 4,
+      "status": "refuted",
+      "ms": 8.849,
+      "lean_checks": 0,
+      "used": []
+    },
+    {
+      "step": 5,
+      "status": "unresolved",
+      "ms": 4.967,
+      "lean_checks": 0,
+      "used": []
+    },
+    {
+      "step": 6,
+      "status": "checked",
+      "ms": 1091.463,
+      "lean_checks": 2,
+      "used": []
+    },
+    {
+      "step": 7,
+      "status": "reference",
+      "ms": 6.644,
+      "lean_checks": 0,
+      "used": []
+    },
+    {
+      "step": 8,
+      "status": "checked",
+      "ms": 1089.22,
+      "lean_checks": 2,
+      "used": [
+        6
+      ]
+    },
+    {
+      "step": 9,
+      "status": "reference",
+      "ms": 13.604,
+      "lean_checks": 0,
+      "used": []
+    },
+    {
+      "step": 10,
+      "status": "unresolved",
+      "ms": 10.692,
+      "lean_checks": 0,
+      "used": []
+    }
+  ],
+  "learning": [
+    "unresolved",
+    "checked",
+    "unresolved"
+  ],
+  "lean_checks": 6,
+  "outcomes": {
+    "checked": 3,
+    "refuted": 1,
+    "unresolved": 2
+  },
+  "utc": "2026-12-28T01:33:39.673248+00:00",
+  "os": "Windows-11-10.0.26200-SP0",
+  "python": "3.15.0",
+  "psutil": "7.2.2",
+  "compiler": {
+    "compiler": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "compiler_sha256": "f567cc855e5f8006f65076bc813711d581edbae54f1d1d138462e7114351b532"
+  },
+  "sampled_tree_peak_bytes": 304209920,
+  "physical_bytes": 16995635200
+}
