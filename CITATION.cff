@@ -1,5 +1,6 @@
 cff-version: 1.2.0
 message: "Draft citation pending author confirmation."
-title: "Thoth exact arithmetic"
+title: "Thoth mathematical notebook"
 authors:
   - name: "Trevor"
+license: Apache-2.0

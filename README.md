@@ -1,5 +1,7 @@
 # Thoth · Mathematical notebook
 
+[Apache License 2.0](LICENSE) · [Software, model and data terms](LICENSES/STATUS.md)
+
 Private engineering preview of CSC-001. Work through an equation, ask which quantities are fixed, or teach a reusable proof in a local conversation. This distribution contains no pretrained weights, personal profile or remote inference service.
 
 ## Start offline
@@ -13,7 +15,7 @@ Use CPython 3.15 with Tk on Windows. From this directory run the following in Po
 
 The arithmetic and matrix paths do not require Lean. For proof checking install the pinned Lean 4.36.0 Windows toolchain under the standard elan directory. See compiler.json for the expected executable digest. If it differs, proof status must stay unresolved. The file reader inspects Lean text passively. Only generated proofs of supported statements are checked.
 
-[Arithmetic and certificates](ARITHMETIC.md) · [Teach a proof](LESSONS.md) · [Architecture and evaluation](ENGINEERING.md) · [Training tools](TRAINING.md) · [Usage terms](LICENSES/STATUS.md)
+[Arithmetic and certificates](ARITHMETIC.md) · [Teach a proof](LESSONS.md) · [Architecture and evaluation](ENGINEERING.md) · [Training tools](TRAINING.md) · [License coverage](LICENSES/STATUS.md)
 
 ## Scope
 
