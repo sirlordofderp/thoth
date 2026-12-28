@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.lake/
+*.olean
+*.ilean
+*.sqlite*
+.venv/
+.env
+.DS_Store
+.local/
+
+transfer/*.json
+transfer/receipts/
+transfer/*.part
+*.sqlite-*
+*.db
+*.db-*
