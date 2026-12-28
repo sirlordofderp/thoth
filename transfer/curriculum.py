@@ -97,7 +97,7 @@ def create():
 
 def freeze():
     sets=create()
-    manifest=dict(parent="companion",rights="Original local synthetic mathematics, private preview",
+    manifest=dict(parent="companion",rights="Original local synthetic mathematics, generated locally",
         splits={k:dict(count=len(v),hash=key(v)) for k,v in sets.items()},seeds=SEEDS,
         features=16,hidden=6,epochs=8,limit=2500,rewrites=48,
         selection="validation regret, then linear, then lower seed",

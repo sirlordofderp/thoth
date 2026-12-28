@@ -2,7 +2,7 @@
 
 [Apache License 2.0](LICENSE) · [Software, model and data terms](LICENSES/STATUS.md)
 
-Private engineering preview of CSC-001. Work through an equation, ask which quantities are fixed, or teach a reusable proof in a local conversation. This distribution contains no pretrained weights, personal profile or remote inference service.
+Engineering preview of CSC-001, part of [Generative Structural Dynamics](https://github.com/sirlordofderp/gsd-evidence). Work through an equation, ask which quantities are fixed, or teach a reusable proof in a local conversation. This distribution contains no pretrained weights, personal profile or remote inference service.
 
 ## Start offline
 
@@ -19,4 +19,4 @@ The arithmetic and matrix paths do not require Lean. For proof checking install 
 
 ## Scope
 
-The input grammar is limited. The notebook has local storage, so use a separate profile for sensitive work. Imported source, history, proof exports and trained artifacts should stay outside Git. This is a private split of the development build, with a separate companion profile. It does not include the original archive provisioning system, sealed exams, historic checkpoints or a full language model. No v1 designation or general reasoning benchmark claim.
+The input grammar is limited. The notebook has local storage, so use a separate profile for sensitive work. Imported source, history, proof exports and trained artifacts should stay outside Git. This edition uses a separate local profile. It does not include the original archive provisioning system, sealed exams, historic checkpoints or a full language model. No v1 designation or general reasoning benchmark claim.

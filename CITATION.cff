@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "Draft citation pending author confirmation."
+message: "Please cite this edition and identify the revision you used."
 title: "Thoth mathematical notebook"
 authors:
   - name: "Trevor"
 license: Apache-2.0
+repository-code: "https://github.com/sirlordofderp/thoth"

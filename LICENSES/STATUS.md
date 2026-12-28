@@ -2,9 +2,11 @@
 
 Copyright © 2026 Trevor. These terms apply to original project contributions to the extent the contributors can license them.
 
+The root [LICENSE](../LICENSE) contains the complete Apache License 2.0. The project uses the SPDX identifier `Apache-2.0`.
+
 ## Apache License 2.0
 
-[Apache-2.0](../LICENSE) covers the Thoth application and original supporting code, including Python modules, command launchers, tests, training and evaluation scripts, configuration, build metadata and accompanying documentation. This includes *.py, *.cmd, *.md, compiler.json, CITATION.cff, .gitattributes and .gitignore. License texts and third-party notices retain their own terms.
+[Apache-2.0](../LICENSE) covers the Thoth application and original supporting code, including Python modules, command launchers, tests, training and evaluation scripts, configuration, build metadata and accompanying documentation. This includes `*.py`, `*.cmd`, `*.md`, `compiler.json`, `CITATION.cff`, `.gitattributes` and `.gitignore`. License texts and third-party notices retain their own terms.
 
 ## Models and data
 

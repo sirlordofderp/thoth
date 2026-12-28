@@ -1,1 +1,1 @@
-"""Opt-in proof strategy training for the private preview."""
+"""Opt-in proof strategy training for the engineering preview."""

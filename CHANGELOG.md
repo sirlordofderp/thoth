@@ -1,4 +1,4 @@
-# Private companion edition
+# First public engineering preview
 
 - Isolated desktop and CLI profiles, exact arithmetic and target certificates.
 - Local proposition checks, approved lemma reuse and reversible training.
