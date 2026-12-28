@@ -17,4 +17,4 @@ On the original Surface Pro 9 build, seven relevant rules recovered all 512 deli
 
 The earlier 140-coefficient selector reduced arithmetic rewrites on a different workload. Both it and fixed search solved all 512 goals there. No reliable whole-request speed advantage was established. The learned selector and the symbolic lemma engine are separate. The historical workloads used two logical CPUs and a 2 GiB job cap. These measurements are inherited from the earlier development build. The companion has no embedded benchmark suite or automatic job cap.
 
-The frozen historical baseline, multi-worker experiments and private model artifacts stay outside this distribution. The target platform is Windows. No Linux compatibility claim is made.
+The frozen historical baseline, multi-worker experiments and private model artifacts stay outside this distribution. The [preview benchmark](BENCHMARK.md) covers the public Windows notebook and the Linux x86_64 CI path. The optional training experiments have separate [resource controls](TRAINING.md).

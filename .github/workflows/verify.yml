@@ -28,4 +28,21 @@ jobs:
       - run: python -B -m unittest -v test_preview
       - run: python -m pip install psutil==7.2.2
       - run: python -B benchmark.py --samples 3
-      - run: xvfb-run -a python -B -c "import tkinter as tk, desktop; root=tk.Tk(); root.update(); root.destroy()"
+      - name: Exercise Linux worker and Tk notebook
+        run: |
+          xvfb-run -a python -B - <<'PY'
+          from tempfile import TemporaryDirectory
+          from pathlib import Path
+          import tkinter as tk
+          from desktop import Desk
+          from session import History
+          from transfer.run import linux_execute
+          print(linux_execute("transfer.skills"))
+          with TemporaryDirectory() as tmp:
+              history = History(Path(tmp)/"test.sqlite")
+              history.ask("Example", "calculate 2+3")
+              root = tk.Tk()
+              Desk(root, history, "Example")
+              root.update()
+              root.destroy()
+          PY

@@ -35,6 +35,26 @@ class Protocol(unittest.TestCase):
         self.assertEqual(exchange(dict(id="r",action="receipt",revision=0)),
                          [dict(status="rejected",revision=0)])
 
+    def test_other_certificates(self):
+        variable, impossible = exchange(dict(TARGET,rows="1 2 | 3 target 1 0"),
+            dict(TARGET,id="b",revision=1,rows="1 2 | 3; 1 2 | 4 target 1 0"))
+        self.assertEqual(variable["kind"], "variable")
+        self.assertIn("d", variable["certificate"])
+        self.assertEqual(impossible["kind"], "inconsistent")
+        self.assertIn("z", impossible["certificate"])
+
+    def test_bad_pin(self):
+        import tempfile
+        from unittest.mock import patch
+        from session import History
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = Path(tmp)/"lean"
+            fake.write_bytes(b"not a compiler")
+            with patch("propositions.LEAN",fake):
+                r = History(Path(tmp)/"test.sqlite").ask("Test","prove A -> A")["result"]
+            self.assertEqual(r["status"], "unresolved")
+            self.assertFalse(r["checks"])
+
     def test_limits(self):
         self.assertEqual(exchange(b"x"*16385,TARGET),[dict(status="oversize")])
         self.assertEqual(len(exchange(*([b"?"]*129))),128)
